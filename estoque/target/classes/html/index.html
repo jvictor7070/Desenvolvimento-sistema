@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - Painel Principal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">EstoqueSys</a>
+        <ul class="navbar-menu">
+            <li><a href="/index.html" class="active">Início</a></li>
+            <li><a href="/categorias.html">Categorias</a></li>
+            <li><a href="/produtos.html">Produtos</a></li>
+            <li><a href="/movimentacoes.html">Movimentações</a></li>
+            <li><a href="/historico.html">Histórico</a></li>
+            <li><a href="/usuarios.html">Usuários</a></li>
+            <li>
+                <form action="/logout" method="post" style="display:inline;">
+                    <button type="submit" class="btn-logout">Sair</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+            <h2>Bem-vindo ao Sistema de Controle de Estoque</h2>
+            <p>Selecione abaixo o módulo que deseja gerenciar:</p>
+
+            <div class="dashboard-grid">
+                <a href="/categorias.html" class="dash-card">
+                    <h3>Categorias</h3>
+                    <p>Cadastrar, pesquisar, editar e excluir categorias de produtos.</p>
+                </a>
+                <a href="/produtos.html" class="dash-card">
+                    <h3>Produtos</h3>
+                    <p>Gerenciar catálogo, preços, quantidades e vínculos de categoria.</p>
+                </a>
+                <a href="/movimentacoes.html" class="dash-card">
+                    <h3>Movimentações</h3>
+                    <p>Registrar entradas e saídas de mercadorias no estoque.</p>
+                </a>
+                <a href="/historico.html" class="dash-card">
+                    <h3>Histórico</h3>
+                    <p>Consultar auditoria completa de movimentações realizadas.</p>
+                </a>
+                <a href="/usuarios.html" class="dash-card">
+                    <h3>Usuários</h3>
+                    <p>Cadastrar novos operadores e administradores do sistema.</p>
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

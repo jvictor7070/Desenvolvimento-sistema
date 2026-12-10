@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - Categorias</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">EstoqueSys</a>
+        <ul class="navbar-menu">
+            <li><a href="/index.html">Início</a></li>
+            <li><a href="/categorias.html" class="active">Categorias</a></li>
+            <li><a href="/produtos.html">Produtos</a></li>
+            <li><a href="/movimentacoes.html">Movimentações</a></li>
+            <li><a href="/historico.html">Histórico</a></li>
+            <li><a href="/usuarios.html">Usuários</a></li>
+            <li>
+                <form action="/logout" method="post" style="display:inline;">
+                    <button type="submit" class="btn-logout">Sair</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div id="alerta" class="alert"></div>
+
+        <!-- Formulário de Cadastro / Edição -->
+        <section class="card">
+            <h2 id="titulo-form">Nova Categoria</h2>
+            <form id="form-categoria">
+                <input type="hidden" id="categoria-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome *</label>
+                        <input type="text" id="nome" placeholder="Ex.: Eletrônicos" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao" placeholder="Breve descrição da categoria" maxlength="255">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.6rem;">
+                    <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar Categoria</button>
+                    <button type="button" class="btn btn-secondary" id="btn-cancelar" style="display:none;">Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Listagem e Pesquisa -->
+        <section class="card">
+            <h2>Categorias Cadastradas</h2>
+            <div class="search-bar">
+                <input type="text" id="campo-pesquisa" placeholder="Pesquisar categoria pelo nome...">
+                <button type="button" class="btn btn-primary" id="btn-pesquisar">Pesquisar</button>
+                <button type="button" class="btn btn-secondary" id="btn-limpar">Limpar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 90px;">Código</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th style="width: 170px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-categorias">
+                    <!-- Preenchido via JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/js/categorias.js"></script>
+</body>
+</html>
