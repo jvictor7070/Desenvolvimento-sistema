@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Produtos - Controle de Estoque</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <strong>Sistema de Controle de Estoque</strong>
+    <nav>
+      <a href="/index.html">Início</a>
+      <a href="/categorias.html">Categorias</a>
+      <a href="/produtos.html" class="ativo">Produtos</a>
+      <a href="/movimentacoes.html">Movimentações</a>
+      <a href="/historico.html">Histórico</a>
+      <a href="/logout">Sair</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="mensagem" class="msg"></div>
+
+    <div class="card">
+      <h2 id="tituloForm">Cadastrar Produto</h2>
+      <form id="formProduto">
+        <input type="hidden" id="idProduto">
+        <div class="row">
+          <div>
+            <label for="nome">Nome do Produto *</label>
+            <input type="text" id="nome" placeholder="Ex: Teclado Mecânico" required>
+          </div>
+          <div>
+            <label for="quantidade">Quantidade Inicial *</label>
+            <input type="number" id="quantidade" min="0" step="1" required>
+          </div>
+          <div>
+            <label for="preco">Preço Unitário (R$) *</label>
+            <input type="number" id="preco" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+          <div>
+            <label for="categoriaId">Categoria *</label>
+            <select id="categoriaId" required>
+              <option value="">Carregando categorias...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit">Salvar Produto</button>
+          <button type="button" class="btn-secondary" onclick="limparFormProduto()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Produtos Cadastrados</h2>
+      <div class="row">
+        <div>
+          <input type="text" id="buscaNome" placeholder="Pesquisar produto pelo nome...">
+        </div>
+        <div style="flex: 0 0 auto; display: flex; gap: 8px; align-items: flex-end;">
+          <button type="button" onclick="carregarProdutos()">Pesquisar</button>
+          <button type="button" class="btn-secondary" onclick="limparBuscaProdutos()">Limpar</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Quantidade</th>
+            <th>Preço</th>
+            <th>Categoria</th>
+            <th>Usuário Responsável</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaProdutos">
+          <tr>
+            <td colspan="7" class="texto-centro">Carregando produtos...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/produtos.js"></script>
+</body>
+</html>
