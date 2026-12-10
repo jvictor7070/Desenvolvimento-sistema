@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Controle de Estoque</title>
+</head>
+<body>
+    <h2>Entrar no Sistema</h2>
+
+    <p id="mensagem"></p>
+
+    <form action="/login" method="post">
+        <div>
+            <label for="login">Login:</label>
+            <input type="text" id="login" name="login" required>
+        </div>
+
+        <div>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+        </div>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p>Não tem conta? <a href="/cadastro-usuario.html">Cadastre-se</a></p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const msg = document.getElementById("mensagem");
+
+        if (params.get("erro") === "true") {
+            msg.textContent = "Login ou senha inválidos.";
+        } else if (params.get("logout") === "true") {
+            msg.textContent = "Você saiu do sistema com sucesso.";
+        }
+    </script>
+</body>
+</html>
