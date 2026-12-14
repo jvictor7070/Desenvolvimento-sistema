@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - Cadastro de Usuário</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/login.html" class="navbar-brand">EstoqueSys</a>
+        <ul class="navbar-menu">
+            <li><a href="/login.html">Entrar</a></li>
+            <li><a href="/cadastro-usuario.html" class="active">Cadastrar</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" style="display: flex; flex-direction: column; align-items: center;">
+        <section class="card" style="width: 100%; max-width: 520px; margin: 2rem auto;">
+            <div id="alerta" class="alert" style="display: none; text-align: center; margin-bottom: 1rem;"></div>
+
+            <h2 style="text-align: center;">Cadastro de Usuário</h2>
+
+            <form id="form-cadastro-usuario" action="/usuarios/cadastrar" method="post">
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex.: Maria Silva" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="login">Login *</label>
+                    <input type="text" id="login" name="login" placeholder="Ex.: maria.silva" required maxlength="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha *</label>
+                    <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required maxlength="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar-senha">Confirmar Senha *</label>
+                    <input type="password" id="confirmar-senha" placeholder="Repita a senha" required maxlength="60">
+                </div>
+
+                <div style="display: flex; gap: 0.6rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary" id="btn-cadastrar" style="flex: 1;">Cadastrar Usuário</button>
+                    <a href="/login.html" class="btn btn-secondary">Voltar ao Login</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const alerta = document.getElementById("alerta");
+        const form = document.getElementById("form-cadastro-usuario");
+
+        if (params.get("erro") === "true") {
+            alerta.textContent = "Não foi possível concluir o cadastro. Verifique os dados informados.";
+            alerta.style.display = "block";
+        } else if (params.get("existe") === "true") {
+            alerta.textContent = "Este login já está em uso. Escolha outro.";
+            alerta.style.display = "block";
+        }
+
+        form.addEventListener("submit", function (event) {
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmar-senha").value;
+
+            if (senha !== confirmarSenha) {
+                event.preventDefault();
+                alerta.textContent = "As senhas não conferem.";
+                alerta.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

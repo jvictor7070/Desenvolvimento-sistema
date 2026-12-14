@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Histórico de Movimentações - Controle de Estoque</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <strong>Sistema de Controle de Estoque</strong>
+    <nav>
+      <a href="/index.html">Início</a>
+      <a href="/categorias.html">Categorias</a>
+      <a href="/produtos.html">Produtos</a>
+      <a href="/movimentacoes.html">Movimentações</a>
+      <a href="/historico.html" class="ativo">Histórico</a>
+      <a href="/logout">Sair</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="mensagem" class="msg"></div>
+
+    <div class="card">
+      <h2>Histórico de Movimentações</h2>
+      <div class="row">
+        <div>
+          <label for="filtroProduto">Filtrar por Produto</label>
+          <input type="text" id="filtroProduto" placeholder="Digite o nome do produto...">
+        </div>
+        <div>
+          <label for="filtroTipo">Filtrar por Tipo</label>
+          <select id="filtroTipo">
+            <option value="">Todos</option>
+            <option value="ENTRADA">ENTRADA</option>
+            <option value="SAIDA">SAÍDA</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Produto</th>
+            <th>Tipo de Operação</th>
+            <th>Quantidade</th>
+            <th>Data e Hora</th>
+            <th>Usuário Responsável</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaHistorico">
+          <tr>
+            <td colspan="6" class="texto-centro">Carregando histórico...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/historico.js"></script>
+</body>
+</html>
